@@ -57,6 +57,12 @@ main{padding-block:22px 48px}
 .name{font-size:16px;font-weight:800;margin:2px 0 0;line-height:1.2;overflow-wrap:anywhere}
 .parts{font-size:13px;color:var(--soft);margin:0;line-height:1.35}
 .price{margin:2px 0 0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:20px;color:var(--rose)}
+.wa{display:inline-flex;align-items:center;gap:8px;background:var(--sage);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;box-shadow:0 6px 16px -8px var(--sage);white-space:nowrap}
+.wa:hover{filter:brightness(1.07)}
+.wa svg,.ask svg{width:18px;height:18px;flex:none}
+.ask{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--sage) 14%,transparent);color:var(--sage);font-weight:800;font-size:13px;text-decoration:none}
+.ask:hover{background:color-mix(in srgb,var(--sage) 22%,transparent)}
+.ask svg{width:15px;height:15px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
 .qty{font-family:"Playfair Display",Georgia,serif;font-size:32px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .qty small{font-family:Nunito,sans-serif;font-size:13px;color:var(--soft);font-weight:700;margin-left:4px}
@@ -89,6 +95,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
       <div class="stat"><b id="t-in">0</b><span>disponíveis</span></div>
       <div class="stat"><b id="t-units">0</b><span>unidades</span></div>
     </div>
+    <a class="wa" href="https://chat.whatsapp.com/JlFPAjyPmRo60ElnMD8Syw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>Chamar no WhatsApp</a>
   </div>
 </section>
 <div class="tools pad">
@@ -108,12 +115,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
   </div>
 </main>
 <footer class="pad">
-  <div class="wrap"><span id="note">Quantidades atualizadas pela Lucky store.</span><span>Imagens dos sets: Flee the Facility Wiki</span></div>
+  <div class="wrap"><span id="note">Quantidades atualizadas pela Lucky store.</span><span><a href="https://chat.whatsapp.com/JlFPAjyPmRo60ElnMD8Syw" target="_blank" rel="noopener" style="color:var(--sage);font-weight:800">Grupo da Lucky store no WhatsApp</a> · Imagens dos sets: Flee the Facility Wiki</span></div>
 </footer>
 <script>
 {
 const SHEET_ID='1yHOWRu7ban_lYl1Kl_r_c8YGJPujJ-bOiaPA42fPWVc';
 const SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&gid=0';
+const WA_URL='https://chat.whatsapp.com/JlFPAjyPmRo60ElnMD8Syw';
+const WA_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>';
 let SETS=[],qty={},price={},filter='all',query='';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -132,7 +141,7 @@ function card(s){
   const img=s.img?`<img src="${esc(s.img)}" alt="${esc(s.hammer)} e ${esc(s.gem)}" loading="lazy">`:'<span class="ph">Sem imagem na wiki</span>';
   const pr=price[s.id]?`<p class="price">${esc(price[s.id])}</p>`:'';
   const st=n===0?'<span class="st out">Esgotado</span>':'<span class="st ok">Disponível</span>';
-  return `<article class="tag"><div class="art">${img}</div><h2 class="name">${esc(s.name)}</h2><p class="parts">${esc(s.hammer)} Hammer · ${esc(s.gem)} Gem</p>${pr}<div class="row"><div class="qty">${n}<small>${n===1?'unid.':'unids.'}</small></div>${st}</div></article>`;
+  return `<article class="tag"><div class="art">${img}</div><h2 class="name">${esc(s.name)}</h2><p class="parts">${esc(s.hammer)} Hammer · ${esc(s.gem)} Gem</p>${pr}<div class="row"><div class="qty">${n}<small>${n===1?'unid.':'unids.'}</small></div>${st}</div>${n>0?`<a class="ask" href="${WA_URL}" target="_blank" rel="noopener">${WA_ICON}Quero esse set</a>`:''}</article>`;
 }
 function render(){
   if(!SETS.length)return;
