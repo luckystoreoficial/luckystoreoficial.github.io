@@ -56,6 +56,7 @@ main{padding-block:22px 48px}
 .art .ph{font-size:13px;color:var(--soft)}
 .name{font-size:16px;font-weight:800;margin:2px 0 0;line-height:1.2;overflow-wrap:anywhere}
 .parts{font-size:13px;color:var(--soft);margin:0;line-height:1.35}
+.price{margin:2px 0 0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:20px;color:var(--rose)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
 .qty{font-family:"Playfair Display",Georgia,serif;font-size:32px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .qty small{font-family:Nunito,sans-serif;font-size:13px;color:var(--soft);font-weight:700;margin-left:4px}
@@ -113,7 +114,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 {
 const SHEET_ID='1yHOWRu7ban_lYl1Kl_r_c8YGJPujJ-bOiaPA42fPWVc';
 const SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&gid=0';
-let SETS=[],qty={},filter='all',query='';
+let SETS=[],qty={},price={},filter='all',query='';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const q=id=>qty[id]||0;
@@ -129,8 +130,9 @@ function visible(){
 function card(s){
   const n=q(s.id);
   const img=s.img?`<img src="${esc(s.img)}" alt="${esc(s.hammer)} e ${esc(s.gem)}" loading="lazy">`:'<span class="ph">Sem imagem na wiki</span>';
+  const pr=price[s.id]?`<p class="price">${esc(price[s.id])}</p>`:'';
   const st=n===0?'<span class="st out">Esgotado</span>':'<span class="st ok">Disponível</span>';
-  return `<article class="tag"><div class="art">${img}</div><h2 class="name">${esc(s.name)}</h2><p class="parts">${esc(s.hammer)} Hammer · ${esc(s.gem)} Gem</p><div class="row"><div class="qty">${n}<small>${n===1?'unid.':'unids.'}</small></div>${st}</div></article>`;
+  return `<article class="tag"><div class="art">${img}</div><h2 class="name">${esc(s.name)}</h2><p class="parts">${esc(s.hammer)} Hammer · ${esc(s.gem)} Gem</p>${pr}<div class="row"><div class="qty">${n}<small>${n===1?'unid.':'unids.'}</small></div>${st}</div></article>`;
 }
 function render(){
   if(!SETS.length)return;
@@ -144,6 +146,11 @@ document.querySelector('.chips').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.f;
   document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));render();
 });
+function fmtPrice(v){
+  v=String(v||'').trim();if(!v)return '';
+  if(/^\d+([.,]\d{1,2})?$/.test(v)){const n=parseFloat(v.replace(',','.'));return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+  return v;
+}
 function parseCSV(t){
   const rows=[];let row=[],cell='',inQ=false;
   for(let i=0;i<t.length;i++){const c=t[i];
@@ -159,9 +166,9 @@ async function loadStock(){
     const r=await fetch(SHEET_URL+'&t='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw 0;
     const rows=parseCSV(await r.text()).slice(1);
-    const next={};
-    SETS.forEach((s,i)=>{const v=rows[i]?parseInt(String(rows[i][1]||'').replace(/\D/g,''),10):0;next[s.id]=Number.isFinite(v)?v:0;});
-    qty=next;$('note').textContent='Estoque atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.';
+    const next={},nextP={};
+    SETS.forEach((s,i)=>{const v=rows[i]?parseInt(String(rows[i][1]||'').replace(/\D/g,''),10):0;next[s.id]=Number.isFinite(v)?v:0;nextP[s.id]=fmtPrice(rows[i]&&rows[i][2]);});
+    qty=next;price=nextP;$('note').textContent='Estoque atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.';
     render();
   }catch(e){$('note').textContent='Não foi possível ler o estoque agora. Mostrando a última versão carregada.';}
 }
